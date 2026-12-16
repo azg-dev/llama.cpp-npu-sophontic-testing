@@ -211,3 +211,6 @@ If you find our work helpful, please cite us.
   year={2025}
 }
 ```
+## Sophontic 124M testing
+
+This fork carries an exploratory status note for the Sophontic 124M checkpoint. It records the exact model pin and current backend support gaps; it contains no NPU benchmark result yet. See [the Sophontic test status](benchmarks/sophontic-124m-hexagon-status.md).
