@@ -213,4 +213,4 @@ If you find our work helpful, please cite us.
 ```
 ## Sophontic 124M testing
 
-This fork carries an exploratory Sophontic 124M test. The fixed-graph exporter in `benchmarks/export_sophontic_v1.py` was checked against the release runtime on one official request. The QNN compile completed, but the profile-enabled inference hit a device memory limit. A profile-off NPU inference is running; there is no output or timing yet. See [the test status](benchmarks/sophontic-124m-hexagon-status.md).
+This fork carries an exploratory Sophontic 124M test. The fixed-graph exporter in `benchmarks/export_sophontic_v1.py` was checked against the release runtime on one official request. The QNN compile completed; the profile-enabled inference exceeded the device memory limit. A separate profile-off run loaded the QNN HTP graph but failed during graph execution with a DMA transport error; there is no output or timing. See [the test status](benchmarks/sophontic-124m-hexagon-status.md).
