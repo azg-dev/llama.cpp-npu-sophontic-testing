@@ -213,4 +213,4 @@ If you find our work helpful, please cite us.
 ```
 ## Sophontic 124M testing
 
-This fork carries an exploratory status note for the Sophontic 124M checkpoint. It records the exact model pin and current backend support gaps; it contains no NPU benchmark result yet. See [the Sophontic test status](benchmarks/sophontic-124m-hexagon-status.md).
+This fork carries an exploratory Sophontic 124M test. The fixed-graph exporter in `benchmarks/export_sophontic_v1.py` was checked against the release runtime on one official request. A QNN compile is pending; there is no device inference or NPU benchmark result yet. See [the test status](benchmarks/sophontic-124m-hexagon-status.md).

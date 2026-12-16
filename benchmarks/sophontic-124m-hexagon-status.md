@@ -1,6 +1,6 @@
 # Sophontic 124M on Hexagon: test status
 
-Status as of 2026-12-16. This is a route assessment and reproducibility plan, not an NPU benchmark report. No Hexagon inference run has been completed in this fork.
+Status as of 2026-12-16. This is a route assessment and reproducibility plan, not an NPU benchmark report. The fixed-shape exporter is ready; no Hexagon inference run has been completed in this fork.
 
 ## Pinned inputs
 
@@ -19,16 +19,16 @@ The released runtime adds the special latent-token rows and performs four latent
 | --- | --- | --- |
 | Custom HTP backend in this fork | Its current conversion notes list some Qwen and Llama models; it describes an older llama.cpp base and a separate HTP operator library. | Not run. The published converter does not list GPT-2 or the Sophontic latent-feedback runtime. A converter-only result would not establish equivalent inference. |
 | Upstream llama.cpp Hexagon backend | The merged backend is marked experimental, names supported Hexagon generations and core operations, and lists tests on larger model families. | Not run. The upstream test list does not establish support for this 124M checkpoint or its five-pass latent readout. A custom runner and parity check would be required. |
-| Qualcomm AI Hub / QNN | The Workbench documents real-device inference jobs and says the service is free to use. It is a separate runtime from either llama.cpp backend. | Not run. A fixed-shape export and runtime compatibility check must preserve the full latent chain and readout before a device timing is meaningful. No job has been submitted. |
+| Qualcomm AI Hub / QNN | The Workbench documents real-device inference jobs and says the service is free to use. It is a separate runtime from either llama.cpp backend. | A fixed-shape export matched the release CPU reference on one official request. The first QNN compile attempt rejected int64 I/O; a retry using the documented 32-bit I/O truncation option is optimizing for Galaxy S24. No device inference or NPU timing yet. |
 | Existing CPU reproduction | The inference hub has a partial CPU-only reproduction of selected released items and held-out probes. | Context only. It is not an Android, Hexagon, or NPU result. |
 
 ## Test gate
 
-1. Download only the pinned release asset and verify the SHA-256 above before loading it.
+1. Download only the pinned release asset and verify the SHA-256 above before loading it. The adapter `benchmarks/export_sophontic_v1.py` performs this check and writes a fixed-request `.pt2` graph, input arrays, and CPU reference logits.
 2. Preserve the release tokenizer, special-token IDs, four latent slots, feedback update order, and final answer position.
 3. Compare accelerator outputs with the official runtime on the same fixed prompts. Record any precision change and report mismatches rather than silently accepting them.
 4. Time the full request path, including all five transformer passes. Record the model precision, sequence length, device/SoC, runtime and compiler versions, and peak memory.
-5. Claim an NPU result only after device logs or profiler data show the intended graph ran on Hexagon without CPU fallback. Compilation alone is not a benchmark.
+5. Claim an NPU result only after device logs or profiler data show the intended graph ran on Hexagon without CPU fallback. Compilation alone is not a benchmark. The current QNN compile attempt is not an inference result.
 
 ## Artificial Analysis context, not a Hexagon result
 
