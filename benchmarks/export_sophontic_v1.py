@@ -95,20 +95,20 @@ def main() -> None:
         raise SystemExit("unexpected latent-slot count; expected four")
 
     class FixedRequest(torch.nn.Module):
-        def __init__(self, base_model: torch.nn.Module, readout_position: int):
+        def __init__(self, model: torch.nn.Module, answer_position: int):
             super().__init__()
-            self.base_model = base_model
-            self.readout_position = readout_position
+            self.model = model
+            self.answer_position = answer_position
 
-        def forward(self, token_ids, latent_slots, mask):
+        def forward(self, input_ids, latent_positions, attention_mask):
             output = v5_chain_forward(
-                self.base_model,
-                token_ids,
-                latent_positions=latent_slots,
-                attention_mask=mask,
+                self.model,
+                input_ids,
+                latent_positions=latent_positions,
+                attention_mask=attention_mask,
                 k_steps=4,
             )
-            return output.final_logits[:, self.readout_position, :]
+            return output.final_logits[:, self.answer_position, :]
 
     wrapper = FixedRequest(model, answer_position).eval()
     example_inputs = (input_ids, latent_positions, attention_mask)
