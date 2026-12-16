@@ -1,6 +1,6 @@
 # Sophontic 124M on Hexagon: test status
 
-Status as of 2026-12-16. This is a route assessment and reproducibility plan, not an NPU benchmark report. The fixed-shape exporter is ready; no Hexagon inference run has been completed in this fork.
+Status as of 2026-12-16. This is a route assessment and reproducibility plan, not an NPU benchmark report. The fixed-shape [exporter](export_sophontic_v1.py) is ready; no Hexagon inference run has been completed in this fork.
 
 ## Pinned inputs
 
